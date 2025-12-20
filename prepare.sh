@@ -1,6 +1,7 @@
-#!/bin/bash
+
 
 echo "Preparing solutions..."
+
 
 for i in {1..5}; do
     filename="solutions/solution-0$i.py"
@@ -11,7 +12,8 @@ for i in {1..5}; do
     else
 
         echo '#!/usr/bin/env python3' > "solutions/solution-0$i"
-        echo 'print("Not implemented")' >> "solutions/solution-0$i"
+        echo 'import sys' >> "solutions/solution-0$i"
+        echo 'sys.exit(0)' >> "solutions/solution-0$i"
         chmod +x "solutions/solution-0$i"
     fi
 done
