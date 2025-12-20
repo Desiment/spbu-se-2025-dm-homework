@@ -3,8 +3,15 @@
 echo "Preparing solutions..."
 
 for i in {1..5}; do
-    if [ ! -f "solutions/solution-0$i" ]; then
-        touch "solutions/solution-0$i"
+    filename="solutions/solution-0$i.py"
+    if [ -f "$filename" ]; then
+        echo "Preparing $filename..."
+        cp "$filename" "solutions/solution-0$i"
+        chmod +x "solutions/solution-0$i"
+    else
+
+        echo '#!/usr/bin/env python3' > "solutions/solution-0$i"
+        echo 'print("Not implemented")' >> "solutions/solution-0$i"
         chmod +x "solutions/solution-0$i"
     fi
 done
