@@ -6,7 +6,7 @@
 # После запуска этого скрипта в директории solutions должны появиться пять
 # исполняемых файлов: solution-01; ...; solution-05. Как вы можете догадаться
 # ожидается что при запуске solution-01 программа на вход будет принимать
-# данные в формате из условия задачи и выдавать ответ в формате, описанном в 
+# данные в формате из условия задачи и выдавать ответ в формате, описанном в
 # условии задачи
 
 # Тестируются только те программы, исполняемые файлы для которых есть в папке
@@ -26,4 +26,16 @@ for i in $values; do
     fi
 done
 
+if [ -f "solutions/solution-41.c" ]; then
+    echo "Compiling solutions/solution-41.c..."
+    gcc solutions/solution-41.c -o solutions/solution-41 -O2 -Wall -Wextra -std=c99
+    chmod +x solutions/solution-41
+fi
 
+if [ -f "solutions/solution-42.c" ]; then
+    echo "Compiling solutions/solution-42.c..."
+    gcc solutions/solution-42.c -o solutions/solution-42 -O2 -Wall -Wextra -std=c99
+    chmod +x solutions/solution-42
+fi
+
+echo "Done!"
