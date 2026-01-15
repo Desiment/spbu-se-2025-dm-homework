@@ -37,5 +37,10 @@ if [ -f "solutions/solution-42.c" ]; then
     gcc solutions/solution-42.c -o solutions/solution-42 -O2 -Wall -Wextra -std=c99
     chmod +x solutions/solution-42
 fi
+if [ -f "solutions/solution-40.c" ]; then
+    echo "Compiling solutions/solution-40.c..."
+    gcc solutions/solution-40.c -o solutions/solution-40 -O2 -Wall -Wextra -std=c99
+    chmod +x solutions/solution-40
+fi
 
 echo "Done!"
