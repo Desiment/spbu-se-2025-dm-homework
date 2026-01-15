@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-#define MAX 26
+#define MAX 1000
 
 int main() {
     int n, m;
@@ -61,13 +61,12 @@ int main() {
     for (int i = 0; i < m; i++) {
         char a = Ra[i], b = Rb[i];
         if (a != b) {
-            int found = 0;
             for (int j = 0; j < m; j++) {
-                if (Ra[j] == b && Rb[j] == a)
-                    found = 1;
+                if (Ra[j] == b && Rb[j] == a) {
+                    antisymmetric = 0;
+                    break;
+                }
             }
-            if (!found)
-                antisymmetric = 0;
         }
     }
     if (reflexive == 1) {
