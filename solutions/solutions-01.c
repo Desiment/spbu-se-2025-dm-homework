@@ -3,8 +3,8 @@
 #include <stdbool.h>
 
 int main(void) {
-    int n; // alphabet size
-    int m; // relations size
+    int n; // алфавит
+    int m; // отношения
     if (scanf("%d %d", &n, &m) != 2) {
         return 0;
     }
@@ -19,10 +19,10 @@ int main(void) {
     for (int i = 0; i < n; i++) {
         scanf("%1s", elems[i]);
         int c = elems[i][0] - 'a';
-        id[c] = i;
+        id[c] = i; // записывает для каждой буквы  её номер в списке
     }
 
-    // Relation matrix
+    // Relation matrix  ЧИТАЕТ ЭЛЕМЕНТЫ И ЗАПОЛНЯЕТ  МАТРИЦУ ОТНОШЕНИЙ
     unsigned char rel[26][26] = {0};
 
     for (int t = 0; t < m; t++) {
